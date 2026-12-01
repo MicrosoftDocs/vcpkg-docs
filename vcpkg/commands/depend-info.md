@@ -1,7 +1,7 @@
 ---
 title: vcpkg depend-info
 description: Command line reference for the depend-info command. Display all dependencies for a package.
-ms.date: 01/10/2024
+ms.date: 12/01/2026
 ---
 # vcpkg depend-info
 
@@ -15,7 +15,7 @@ vcpkg depend-info [options] <package>...
 
 Display dependencies for a set of port packages.
 
-`depend-info` displays all transitive dependencies for a set of packages in several formats, including  plain text, tree, DGML, DOT or Mermaid.
+`depend-info` displays all transitive dependencies for a set of packages in several formats, including plain text, tree, DGML, DOT, Mermaid, and JSON.
 The set of packages is considered as a single combined request similar to `vcpkg install <package>...` but regardless of installed packages.
 
 When used with multiple triplets (default, host, per-package), packages which are installed for other triplets than the default are marked.
@@ -158,6 +158,9 @@ Generate the dependency tree in the [DGML (Directed Graph Markup Language)](http
 
 #### `mermaid`
 Generate the dependency tree in the [Mermaid](https://mermaid.js.org/intro/) diagram syntax format.
+
+#### `json`
+Output the dependency information in JSON format.
 
 ### `--show-depth`
 Show recursion depth in output.
