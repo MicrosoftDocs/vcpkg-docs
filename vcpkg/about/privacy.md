@@ -1,7 +1,7 @@
 ---
 title: Telemetry and Privacy
 description: vcpkg telemetry and privacy information
-ms.date: 01/10/2024
+ms.date: 12/01/2026
 ms.topic: legal
 ---
 # vcpkg Telemetry and Privacy
@@ -39,7 +39,8 @@ You can opt-out of telemetry by re-running the bootstrap-vcpkg script with -disa
 passing --disable-metrics to vcpkg on the command line,
 or by setting the `VCPKG_DISABLE_METRICS` environment variable.
 
-Read more about vcpkg telemetry at docs/about/privacy.md
+Read more about vcpkg telemetry at https://learn.microsoft.com/vcpkg/about/privacy
+Read the Microsoft Privacy Statement at https://go.microsoft.com/fwlink/?LinkId=521839
 ```
 
 ## Data Collected
