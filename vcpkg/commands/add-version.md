@@ -3,7 +3,8 @@ title: vcpkg x-add-version
 description: Reference for the vcpkg x-add-version command. Update version database of vcpkg ports.
 author: BillyONeal
 ms.author: bion
-ms.date: 01/10/2024
+ms.date: 12/01/2026
+ai-usage: ai-assisted
 ---
 
 # vcpkg x-add-version
@@ -27,6 +28,8 @@ To use the command:
 
 This will add or update the version entry for your port in the version database.
 
+If the database already contains an entry with the same version text and port-version but a different version scheme (for example, switching from `version` to `version-semver`), the command reports a `VersionSchemeMismatch` error. Rerun the command with `--overwrite-version` to rewrite the existing entry.
+
 > [!NOTE]
 > The hash used in the version database is computed from the complete file contents of the port. Any untracked files in the port directory will affect the resulting hash. Users should ensure that any files they do not intend to track are removed before invoking this command.
 
@@ -44,7 +47,7 @@ Process all the ports in the [built-in](../concepts/registries.md#built-in-regis
 
 ### `--overwrite-version`
 
-Allows overwriting an existing version in the database.
+Rewrites an existing version entry in the database, including its recorded version scheme and, when applicable, Git tree.
 
 Without this flag, vcpkg will refuse to overwrite existing versions.
 
