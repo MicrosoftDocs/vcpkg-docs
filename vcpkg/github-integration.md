@@ -2,7 +2,7 @@
 title: GitHub integration
 description: Information on the available vcpkg integration points with GitHub
 author: michaelbprice
-ms.author: miprice
+ms.author: philc
 ms.date: 10/23/2023
 ms.topic: concept-article
 ---
