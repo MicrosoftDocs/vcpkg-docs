@@ -3,7 +3,7 @@ title: vcpkg Maintainer Guide
 description: This document describes policies, guidelines, and best practices to follow when making contributions to vcpkg.
 author: BillyONeal
 ms.author: bion
-ms.date: 9/30/2026
+ms.date: 12/11/2026
 ms.topic: concept-article
 ai-usage: ai-assisted
 ---
@@ -112,6 +112,14 @@ the wait times for Continuous Integration (CI) results.
 
 Limiting PRs to a single port may not be possible in some cases. For example, when changing a port requires downstream
 consumers to be updated or patched.
+
+### Demonstrate the problem a fix solves
+
+When a PR fixes a port or a script, show the failure that it fixes on the current `master` branch: the triplet, the
+commands, and the relevant log output, or a reproducible example. Explain the root cause, why the change fixes it, and
+why CI doesn't already fail. vcpkg maintainers can't merge changes they can't verify, so new options and other claims
+also need evidence or a concrete use case. Workarounds for behavior that nobody understands aren't merged. Keep such a
+workaround in an [overlay port](../concepts/overlay-ports.md) until the cause is known.
 
 ### <a name="avoid-trivial-changes-in-untouched-files"></a> Avoid unrelated cosmetic changes
 
@@ -286,6 +294,18 @@ Examples:
 
 - [`brotli`](https://github.com/microsoft/vcpkg/blob/4f0a640e4c5b74166b759a862d7527c930eff32e/ports/brotli/install.patch) creates the `unofficial-brotli` package, producing target `unofficial::brotli::brotli`.
 
+### Declare a license that covers all installed content
+
+Set the [`"license"`](../reference/vcpkg-json.md#license) field of a new port to a valid SPDX expression that matches
+upstream's license grant. Combine with `AND` the licenses of everything that the port always installs or compiles in,
+including vendored or derived code, downloaded third-party content, and installed tools. For example, use
+`MIT AND BSL-1.0`. When a feature adds content under different terms, declare that feature's own
+[`"license"`](../reference/vcpkg-json.md#feature-license).
+
+Use `null` only for nonstandard variants of known licenses, custom restrictions, or licensing that you can't identify
+confidently, and explain the situation in the `copyright` file. Don't pick an identifier whose license text differs
+from upstream's.
+
 ### Install copyright file
 
 Each port has to provide a file named `copyright` in the folder `${CURRENT_PACKAGES_DIR}/share/${PORT}`. If a package's license content is available within its source files, this file should be created by a call to [`vcpkg_install_copyright()`](../maintainers/functions/vcpkg_install_copyright.md). `vcpkg_install_copyright` also bundles multiple copyright files if necessary.
@@ -309,6 +329,14 @@ this software is bound by the "SOFTWARE DEVELOPMENT KIT LICENSE AGREEMENT" PDF l
 https://github.com/GPUOpen-LibrariesAndSDKs/display-library/blob/master/Public-Documents/ADL%20SDK%20EULA.pdf
 ]])
 ```
+
+### Make the usage text work as printed
+
+Users copy the usage text that vcpkg prints into their projects, so it must work verbatim. A minimal consumer that uses
+exactly the printed lines must configure, compile, and link in built configurations on supported triplets,
+without extra definitions or include paths. The usage text must name only packages, targets, and paths that the port
+installs for the enabled features on every supported triplet. It must name only targets that users link directly, not
+internal helper targets. For more information, see [Usage documentation](../maintainers/handling-usage-files.md).
 
 ### Version constraints in ports
 
@@ -348,6 +376,16 @@ Existing examples we would not accept today retained for backwards compatibility
 
 - `libgit2`, `libzip`, `open62541` all have features for selecting a TLS or crypto backend. `curl` has different crypto backend options but allows selecting between them at runtime, meaning the above tenet is maintained.
 - `darknet` has `opencv2`, `opencv3`, features to control which version of opencv to use for its dependencies.
+
+### Make every feature build alone and with the other features
+
+Users can request any combination of features. Every feature must build alone and together with the other features,
+and the core must build without any features, on every triplet that the port's and the feature's `"supports"` allow.
+PR CI runs [`vcpkg x-test-features`](../commands/test-features.md) for the modified ports. When a feature can't work on
+some platforms, give it a [feature-level `"supports"`](../reference/vcpkg-json.md#feature-supports) instead of
+restricting the whole port. Build components without which the core can't build, link, or do its basic task
+unconditionally, instead of making them features. This is the feature counterpart of
+[Ports must install simultaneously](#ports-must-install-simultaneously).
 
 ### A feature may engage preview or beta functionality
 
