@@ -27,14 +27,17 @@
 
     #### for linux based subsytems the building process can be done by shell script (the following )
 
-    ::: zone-end
-    ::: zone pivot="shell-bash,kitty,konsole,wsl etc (all linux based subsystems)"
+    ::: zone-end 
+    ::: zone pivot="shell-bash"
+
+    On Linux and Linux-based environments such as WSL, use the Bash script to bootstrap vcpkg:
 
     ```console
     cd vcpkg && ./bootstrap-vcpkg.sh
     ```
 
     ::: zone-end
+
 
     The bootstrap script performs prerequisite checks and downloads the vcpkg executable.
 
