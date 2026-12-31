@@ -25,14 +25,18 @@
     cd vcpkg; .\bootstrap-vcpkg.bat
     ```
 
-    ::: zone-end
+
+    ::: zone-end 
     ::: zone pivot="shell-bash"
+
+    On Linux and Linux-based environments such as WSL, use the Bash script to bootstrap vcpkg:
 
     ```console
     cd vcpkg && ./bootstrap-vcpkg.sh
     ```
 
     ::: zone-end
+
 
     The bootstrap script performs prerequisite checks and downloads the vcpkg executable.
 
