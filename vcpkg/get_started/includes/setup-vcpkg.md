@@ -25,7 +25,6 @@
     cd vcpkg; .\bootstrap-vcpkg.bat
     ```
 
-    #### for linux based subsytems the building process can be done by shell script (the following )
 
     ::: zone-end 
     ::: zone pivot="shell-bash"
